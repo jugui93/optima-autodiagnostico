@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autodiagnóstico gratuito de bombeo y agua | HidroBombeo Ingeniería</title>
+  <meta name="description"
+    content="Autodiagnóstico gratuito de bombeo y agua para copropiedades. Resultado preliminar y PDF de 1 página.">
+  <style>
+    :root {
+      --azul: #0f5289;
+      --azul2: #e8f1f8;
+      --verde: #1a8a50;
+      --texto: #1b2630;
+      --gris: #667380;
+      --borde: #d3dde6;
+      --rojo: #c53b2c;
+      --ambar: #d98a00
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--texto);
+      background: #f4f7fa;
+      line-height: 1.45
+    }
+
+    .top {
+      background: #223e82;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px
+    }
+
+    .logo {
+      display: block;
+      height: 52px;
+      width: auto
+    }
+
+    .brand {
+      font-weight: 700
+    }
+
+    .brand small {
+      display: block;
+      font-weight: 400;
+      opacity: .85;
+      font-size: 12px
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin: .2em 0
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin: .2em 0 .6em
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin: 0 0 .3em
+    }
+
+    .lead {
+      color: var(--gris)
+    }
+
+    .bar {
+      height: 8px;
+      background: var(--borde);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 6px 0 4px
+    }
+
+    .bar>i {
+      display: block;
+      height: 100%;
+      background: var(--azul);
+      transition: width .3s
+    }
+
+    .step {
+      font-size: .85rem;
+      color: var(--gris)
+    }
+
+    .q {
+      margin: 18px 0
+    }
+
+    .q label.t,
+    .q .t {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px
+    }
+
+    .q .num {
+      color: var(--azul);
+      margin-right: 4px
+    }
+
+    .help {
+      font-size: .85rem;
+      color: var(--gris);
+      margin: -2px 0 6px
+    }
+
+    input[type=text],
+    input[type=number],
+    input[type=email],
+    input[type=tel] {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      background: #fff
+    }
+
+    input:focus,
+    button:focus-visible {
+      outline: 3px solid #9cc4e6;
+      outline-offset: 1px
+    }
+
+    .opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .opt {
+      flex: 1 1 140px
+    }
+
+    .opt input {
+      position: absolute;
+      opacity: 0
+    }
+
+    .opt span {
+      display: block;
+      text-align: center;
+      padding: 11px 10px;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff
+    }
+
+    .opt input:checked+span {
+      background: var(--azul);
+      color: #fff;
+      border-color: var(--azul)
+    }
+
+    .opt input:focus-visible+span {
+      outline: 3px solid #9cc4e6
+    }
+
+    .ns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: .9rem;
+      color: var(--gris)
+    }
+
+    .err {
+      color: var(--rojo);
+      font-size: .9rem;
+      margin: 8px 0
+    }
+
+    .btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px
+    }
+
+    button,
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      border: 0;
+      border-radius: 10px;
+      padding: 13px 18px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: inline-block
+    }
+
+    .primary {
+      background: var(--azul);
+      color: #fff;
+      flex: 1
+    }
+
+    .secondary {
+      background: var(--azul2);
+      color: var(--azul)
+    }
+
+    .wa {
+      background: var(--verde);
+      color: #fff
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px
+    }
+
+    @media(min-width:620px) {
+      .kpis {
+        grid-template-columns: repeat(3, 1fr)
+      }
+    }
+
+    .kpi {
+      background: var(--azul2);
+      border-radius: 12px;
+      padding: 14px;
+      border-left: 5px solid var(--azul)
+    }
+
+    .kpi small {
+      display: block;
+      color: var(--gris);
+      font-weight: 600;
+      font-size: .72rem;
+      letter-spacing: .03em
+    }
+
+    .kpi b {
+      display: block;
+      font-size: 1.3rem;
+      margin: 4px 0
+    }
+
+    .kpi.Bajo {
+      border-color: var(--verde)
+    }
+
+    .kpi.Medio {
+      border-color: var(--ambar)
+    }
+
+    .kpi.Alto {
+      border-color: var(--rojo)
+    }
+
+    .kpi.Bajo b {
+      color: var(--verde)
+    }
+
+    .kpi.Medio b {
+      color: var(--ambar)
+    }
+
+    .kpi.Alto b {
+      color: var(--rojo)
+    }
+
+    .hall {
+      display: flex;
+      gap: 12px;
+      margin: 12px 0
+    }
+
+    .hall .n {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--azul);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700
+    }
+
+    .note {
+      font-size: .85rem;
+      color: var(--gris)
+    }
+
+    .consent {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: .9rem;
+      margin-top: 14px
+    }
+
+    .consent input {
+      margin-top: 4px;
+      width: 20px;
+      height: 20px;
+      flex: none
+    }
+
+    .ok {
+      background: #e6f5ec;
+      border: 1px solid #b6e0c6;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0
+    }
+
+    .foot {
+      text-align: center;
+      color: var(--gris);
+      font-size: .8rem;
+      padding: 18px 16px 30px
+    }
+
+    a {
+      color: var(--azul)
+    }
+
+    .prose {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      margin: 16px auto;
+      max-width: 680px
+    }
+
+    .how {
+      margin-top: 12px;
+      font-size: .92rem
+    }
+
+    .how summary {
+      cursor: pointer;
+      color: var(--azul);
+      font-weight: 600
+    }
+
+    .how p {
+      margin: .6em 0
+    }
+
+    .sectores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .sector {
+      background: #fff;
+      border: 1px solid var(--borde);
+      text-align: left;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--texto)
+    }
+
+    .sector:hover,
+    .sector:focus-visible {
+      border-color: var(--azul);
+      background: var(--azul2)
+    }
+
+    .sector .ico {
+      font-size: 1.4rem
+    }
+
+    .sector small {
+      color: var(--gris);
+      font-weight: 400
+    }
+
+    .sector:last-child:nth-child(odd) {
+      grid-column: 1/-1
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <img class="logo" id="logo" alt="HidroBombeo Ingeniería" width="143" height="52"
+      src="data:image/jpeg;base64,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">
+    <div class="brand" style="margin-left:auto;text-align:right;font-size:13px">Autodiagnóstico gratuito</div>
+  </header>
+  <main id="app" class="wrap" aria-live="polite"></main>
+  <footer class="foot">
+    <p>Orientación preliminar, no reemplaza una auditoría técnica en sitio.</p>
+    <p><a href="privacidad.html">Política de privacidad</a> · <a href="terminos.html">Términos y condiciones</a></p>
+  </footer>
+  <script>
+    // ===== config.js =====
+    // ============================================================
+    // CONFIGURACION DEL AUTODIAGNOSTICO (un solo archivo)
+    // Todos los numeros marcados PLACEHOLDER deben validarse con
+    // datos reales de HidroBombeo antes de usar en clientes.
+    // ============================================================
+
+    const CONFIG = {
+      // ===== GUARDADO DE LEADS EN GOOGLE SHEETS (ver README) =====
+      // Pegue aqui la URL de la aplicacion web de Apps Script (termina en /exec).
+      // Si queda vacia ("") los leads se guardan solo en el navegador de quien llena el formulario (modo prueba).
+      SHEETS_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbyS0HYDIFH5IjAMHafuDutjfXoDuWJjLj-mhGEetwhSwh0p5MlPZV7LuW6rvePiGuMk/exec",
+      // MODO ESTRICTO (recomendado): si la respuesta de Google no se puede leer o no confirma el guardado, la pagina avisa y no muestra el resultado.
+      // Con false, si el navegador bloquea leer la respuesta se da por enviado (puede ocultar un script mal configurado).
+      SHEETS_ESTRICTO: true,
+
+      empresa: "HidroBombeo Ingeniería",
+      whatsappNumero: "573192244161",
+      ctaTexto: "Agende su Visita Instrumentada",
+      ctaMensaje: "Hola, quiero agendar mi Visita Instrumentada.",
+      urlPrivacidad: "privacidad.html",
+      urlTerminos: "terminos.html",
+      consentimientoTexto:
+        "Autorizo a HidroBombeo Ingeniería a tratar mis datos personales para contactarme sobre este diagnóstico y sus servicios, conforme a la Ley 1581 de 2012.",
+      consentimientoVersion: "v1-placeholder",
+      // PLACEHOLDER: estimacion de factura de energia por apartamento si no la saben (COP/mes)
+      energiaPorAptoCOP: 30000,
+    };
+
+    // ---------- AHORRO: formulas transparentes (todo PLACEHOLDER a validar con datos reales) ----------
+    // Cada componente es [min, max] como fraccion. Se SUMAN los factores que aplican a las respuestas.
+    // 1) ENERGIA DE BOMBEO (v4): ver bloque "CONSUMO DE BOMBEO DE ABAJO HACIA ARRIBA" mas abajo. PARTE_BOMBEO y parteBombeo ya no se usan.
+    const PARTE_BOMBEO = [ // segun apartamentos (maxApts, fraccion de la factura que es bombeo)
+      { maxApts: 30, parte: 0.35 }, { maxApts: 100, parte: 0.25 }, { maxApts: Infinity, parte: 0.2 },
+    ];
+    // v4: ahorro de energia de bombeo con dos fuentes que se SOLAPAN (no se suman completas):
+    // - DESGASTE: bomba desgastada o sobredimensionada sin variador, 10% a 25% de la energia de la bomba. US DOE, Pumping Systems Tip Sheet #4 (la eficiencia puede degradarse hasta 10% a 25% antes de reemplazar la bomba; estudio en plantas industriales).
+    // - VARIADOR: instalar variador, 25% a 45% de la energia de la bomba (CEMEP 2023, US DOE; ver README).
+    // Combinacion: 1 - (1-a)(1-b) por solape, con tope. "No sé" en variador = mitad del valor de "No" (promedio, A VALIDAR). Con variador instalado no se estima ahorro.
+    // Numero de bombas y potencia (HP) NO cambian el % de ahorro: solo cuentan para el riesgo y la precision.
+    const AHORRO_ENERGIA_DESGASTE = { no: [0.1, 0.25], ns: [0.05, 0.125], si: [0, 0] };
+    const AHORRO_ENERGIA_VARIADOR = { no: [0.25, 0.45], ns: [0.125, 0.225], si: [0, 0] };
+    const AHORRO_ENERGIA_TOPE = 0.5; // tope del ahorro combinado de energia de bombeo
+
+    // ---------- v4: CONSUMO DE BOMBEO DE ABAJO HACIA ARRIBA (todo ESTIMADO PRELIMINAR) ----------
+    // kWh/mes = HP (punto medio del rango) x 0,746 kW/HP / eficiencia del motor x bombas funcionando a la vez x horas equivalentes/dia x 30
+    // costo/mes = kWh/mes x TARIFA_KWH ; si la factura es conocida, el costo de bombeo se limita a PARTE_MAX_FACTURA de la factura.
+    // TARIFA (UN SOLO VALOR): $/kWh de zonas comunes en EPM (Medellin/Antioquia), nivel de tension 1, sin contribucion (igual al CU del estrato 4).
+    //   A VALIDAR (fecha del dato: noviembre 2026; la tarifa cambia cada mes). Octubre 2026 oficial: $991,29 (areas comunes) y $1.189,54 (industrial y comercial).
+    //   Fuente oficial octubre: https://www.epm.com.co/content/dam/epm/clientes-y-usuarios/energia/tarifas-energia/Tarifas%202026/10.PublicacionTarifasOctubre162026_ANT_OM.pdf
+    //   Noviembre ($1.062,80, +7,21%): https://mascolombia.com/epm-tarifa-energia-noviembre/ (medio de prensa, no el PDF de EPM)
+    const TARIFA_KWH = 1063; // COP/kWh. A VALIDAR (EPM, nov-2026). Fuera de EPM o con tarifa comercial, cambiar aqui.
+    const KW_POR_HP = 0.746;
+    const EFICIENCIA_MOTOR = [0.85, 0.9]; // supuesto del usuario/ingenieria, A VALIDAR en la visita
+    const HP_MEDIO = { lt5: [3, 3], "5a15": [10, 10], gt15: [20, 20], ns: [3, 20] }; // punto medio de cada rango; "No sé" = rango amplio (supuesto mio)
+    const BOMBAS_A_LA_VEZ = { "1a2": [1, 1], "3a4": [1, 2], "5+": [2, 3], ns: [1, 3] }; // SUPUESTO MIO, A VALIDAR: en equipos de presion suele haber bombas de reserva
+    const HORAS_EQUIVALENTES = [ // SUPUESTO MIO, A VALIDAR en la visita: horas/dia a plena carga equivalentes, escaladas por tamano (copropiedades, por apartamentos)
+      { maxApts: 30, h: [3, 4] }, { maxApts: 100, h: [4, 6] }, { maxApts: Infinity, h: [5, 7] }, // v4: rangos mas estrechos
+    ];
+    const HORAS_OTROS_SECTORES = [3, 6]; // sin escala por tamano para los otros sectores
+    const PARTE_MAX_FACTURA = 0.5; // tope (v4, aprobado por Juan): el bombeo no pasa de 50% de la factura de zonas comunes cuando la conocen. A VALIDAR
+    // 2) REPARACIONES evitables = gasto anual (valor representativo del rango) / 12 x % evitable segun historial de fallas
+    const AHORRO_REPARACIONES_PCT = { no: [0.1, 0.2], una: [0.15, 0.25], varias: [0.25, 0.4], ns: [0.15, 0.25] };
+    const REPARACIONES_VALOR = { lt2: 1000000, mid: 5000000, gt8: 10000000, ns: 3000000 }; // COP/año
+    // 3) AGUA (acueducto) = factura mensual x % por exceso de presion/fugas, solo si el control de presion es mejorable
+    const AHORRO_AGUA_LLUVIA = { si: [0.03, 0.1], ns: [0, 0.05], no: [0, 0] }; // v4, A VALIDAR: aprovechamiento de agua lluvia para riego/lavado, % de la factura
+    const AHORRO_AGUA = { mejorable: [0.02, 0.05], poco: [0, 0.02] }; // mejorable si NO tiene variador o hay quejas
+
+    // Puntos de riesgo por respuesta. Niveles: Bajo < 5, Medio 5-8, Alto >= 9
+    const PUNTOS = {
+      bombas: { "1a2": 1, "3a4": 0, "5+": 0, ns: 1 },
+      variador: { si: 0, no: 3, ns: 1 },
+      reparaciones: { lt2: 0, mid: 1, gt8: 2, ns: 1 },
+      quejas: { nunca: 0, aveces: 1, frecuente: 3 },
+      fallas: { no: 0, una: 1, varias: 3, ns: 1 },
+      cortes: { "0": 0, "1a3": 1, gt3: 2, ns: 1 },
+      reserva: { lt12: 2, "12a24": 1, gt24: 0, ns: 1 },
+      respaldo: { planta: 0, solar: 0, ambos: 0, ninguno: 1 },
+    };
+    const NIVELES = { medioDesde: 5, altoDesde: 9 };
+
+    // Precision: base + peso * proporcion de preguntas respondidas con dato (no "No sé"). Tope.
+    const PRECISION = { base: 25, peso: 45, tope: 70, conTecnico: 80 };
+
+    // ============================================================
+    // SECTORES (v2). Todo lo marcado "a validar" es supuesto, no dato medido.
+    // - copropiedades: usa los valores de v1 (PARTE_BOMBEO por apartamentos, 30.000 COP/apto).
+    // - parteBombeo: fraccion de la factura de energia que es bombeo (A VALIDAR por sector).
+    // - energiaPorUnidadCOP: factura mensual estimada por unidad si no la saben (null = no se estima).
+    // - repLimites: limites (millones COP/año) de los rangos de la pregunta de reparaciones.
+    // ============================================================
+    const SECTORES = {
+      copropiedades: {
+        nombre: "Copropiedades", icono: "🏢", desc: "Conjuntos y edificios residenciales",
+        entidad: "Copropiedad", entidadDe: "la copropiedad", unidad: "Número de apartamentos", unidadMin: 1,
+        quien: "los residentes", sinAgua: "el edificio se queda sin presión", ciudad: "Ciudad",
+        energia: "Valor aproximado de la factura mensual de energía de las zonas comunes que paga la administración (COP). Opcional", energiaAyuda: "Es el contador de zonas comunes, no el de cada apartamento. Si no lo tiene a la mano, déjelo vacío o marque No sé.",
+        agua: "Valor aproximado de la factura mensual de agua de las zonas comunes (COP)", aguaAyuda: "Es la factura del contador propio de la copropiedad (no la de cada apartamento). Con ese dato estimamos cuánto podría ayudar un sistema de aprovechamiento de agua lluvia.",
+        riego: "¿Riegan jardines o lavan zonas comunes (parqueaderos, fachadas) con agua del acueducto?",
+        quejas: "¿Hay quejas de residentes por presión baja, variable o ruido?",
+        cortes: "Cortes de agua del acueducto en el último año", reserva: "Reserva de agua en cisterna (cuántas horas dura)",
+        prioridad: { danos: "Evitar daños y emergencias" },
+        parteBombeo: null /* usa PARTE_BOMBEO por apartamentos (v1) */, energiaPorUnidadCOP: 30000,
+        repLimites: [2, 8], extra: null,
+      },
+      hoteles: {
+        nombre: "Hoteles", icono: "🏨", desc: "Hoteles, hostales y alojamientos",
+        entidad: "Hotel", entidadDe: "el hotel", unidad: "Número de habitaciones", unidadMin: 1,
+        quien: "los huéspedes", sinAgua: "el hotel no puede dar servicio (duchas, lavandería, cocina)", ciudad: "Ciudad",
+        energia: "Valor aproximado de la factura mensual de energía del hotel (COP)", energiaAyuda: "Lo encuentra en la factura de energía.",
+        agua: "Valor aproximado de la factura mensual de acueducto (COP)", aguaAyuda: "Lo encuentra en la factura del acueducto.",
+        quejas: "¿Hay quejas de huéspedes por presión baja, variable (duchas) o ruido?",
+        cortes: "Cortes de agua del acueducto en el último año", reserva: "Reserva de agua (cuántas horas dura)",
+        prioridad: { danos: "Evitar fallas que afecten a huéspedes" },
+        parteBombeo: 0.12 /* A VALIDAR: en hoteles domina climatización y agua caliente */, energiaPorUnidadCOP: 150000 /* A VALIDAR */,
+        repLimites: [5, 20], extra: "Las quejas de huéspedes por agua o presión suelen aparecer en reseñas y afectan la ocupación.",
+      },
+      comerciales: {
+        nombre: "Centros comerciales", icono: "🏬", desc: "Centros comerciales y locales",
+        entidad: "Centro comercial", entidadDe: "el centro comercial", unidad: "Número de locales", unidadMin: 1,
+        quien: "los locatarios y visitantes", sinAgua: "los baños, la cocina de la zona de comidas y los locales quedan sin servicio", ciudad: "Ciudad",
+        energia: "Valor aproximado de la factura mensual de energía del centro comercial (COP)", energiaAyuda: "Lo encuentra en la factura de energía de zonas comunes.",
+        agua: "Valor aproximado de la factura mensual de acueducto (COP)", aguaAyuda: "Lo encuentra en la factura del acueducto.",
+        quejas: "¿Hay quejas de locatarios o visitantes por presión baja, variable o ruido?",
+        cortes: "Cortes de agua del acueducto en el último año", reserva: "Reserva de agua (cuántas horas dura)",
+        prioridad: { danos: "Evitar paradas y fallas del servicio" },
+        parteBombeo: 0.06 /* A VALIDAR: domina climatización e iluminación */, energiaPorUnidadCOP: 400000 /* A VALIDAR */,
+        repLimites: [5, 20], extra: "Una falla de agua en un centro comercial afecta a todos los locatarios a la vez y puede costar ventas.",
+      },
+      industria: {
+        nombre: "Industria", icono: "🏭", desc: "Plantas y procesos industriales",
+        entidad: "Empresa", entidadDe: "la empresa", unidad: "Número de empleados en la planta", unidadMin: 1,
+        quien: "la operación", sinAgua: "la producción se detiene", ciudad: "Ciudad o municipio",
+        energia: "Valor aproximado de la factura mensual de energía de la planta (COP)", energiaAyuda: "Lo encuentra en la factura de energía de la planta.",
+        agua: "Valor aproximado de la factura mensual de agua (COP)", aguaAyuda: "Acueducto o pozo. Si no lo sabe, marque No sé.",
+        quejas: "¿Hay variaciones de presión o caudal que afecten el proceso, o ruido en las bombas?",
+        cortes: "Paradas o interrupciones de agua en el último año", reserva: "Reserva de agua de proceso (cuántas horas dura)",
+        prioridad: { danos: "Evitar paradas de producción" },
+        parteBombeo: 0.2 /* A VALIDAR: muy variable según el proceso */, energiaPorUnidadCOP: null,
+        repLimites: [10, 40], extra: "En industria, una parada no programada de bombeo se paga en producción perdida, no solo en repuestos.",
+      },
+      agro: {
+        nombre: "Agro", icono: "🌱", desc: "Fincas, riego y agroindustria",
+        entidad: "Finca o empresa", entidadDe: "la finca o empresa", unidad: "Hectáreas bajo riego o producción", unidadMin: 0.1,
+        quien: "el riego y los operarios", sinAgua: "se interrumpe el riego y se pierde producción", ciudad: "Municipio y vereda",
+        energia: "Valor aproximado de la factura mensual de energía o combustible del bombeo (COP)", energiaAyuda: "Si usa diésel o gasolina, ponga el gasto mensual.",
+        agua: "Valor aproximado de la factura mensual de agua o concesión (COP)", aguaAyuda: "Si no paga por el agua, marque No sé.",
+        quejas: "¿Hay presión irregular en el riego, zonas que no reciben agua o ruido en las bombas?",
+        cortes: "Veces que faltó agua de la fuente (río, pozo, acueducto) en el último año", reserva: "Reserva de agua (reservorio o tanque): cuántas horas de riego dura",
+        prioridad: { danos: "Evitar fallas en época de riego" },
+        parteBombeo: 0.6 /* A VALIDAR: en riego el bombeo es la mayor parte de la energía */, energiaPorUnidadCOP: null,
+        repLimites: [5, 20], extra: "En el agro, una falla de bombeo en época seca puede costar una cosecha, no solo una reparación.",
+      },
+    };
+    const SECTOR_IDS = Object.keys(SECTORES);
+
+    // ===== questions.js =====
+    // Preguntas por sector (v2). Cada sector cambia el texto; la estructura (14 preguntas, 4 pantallas) es la misma.
+
+    const NS = { v: "ns", t: "No sé" };
+
+    function getScreens(sectorId) {
+      const s = SECTORES[sectorId];
+      const [l0, l1] = s.repLimites;
+      const m = (n) => (n >= 1000 ? `${n / 1000} mil millones` : `${n} millones`);
+      return [
+        {
+          titulo: "La instalación", preguntas: [
+            { id: "apartamentos", n: 1, tipo: "numero", label: s.unidad, min: s.unidadMin },
+            { id: "ciudad", n: 2, tipo: "texto", label: s.ciudad, opcional: true },
+            {
+              id: "bombas", n: 3, tipo: "opciones", label: "Número de bombas de presión o de riego",
+              opts: [{ v: "1a2", t: "1 a 2" }, { v: "3a4", t: "3 a 4" }, { v: "5+", t: "5 o más" }, NS]
+            },
+            {
+              id: "potencia", n: 3, sub: true, tipo: "opciones", label: "Potencia aproximada de cada bomba",
+              opts: [{ v: "lt5", t: "Menos de 5 HP" }, { v: "5a15", t: "5 a 15 HP" }, { v: "gt15", t: "Más de 15 HP" }, NS]
+            },
+            {
+              id: "variador", n: 4, tipo: "opciones", label: "¿Las bombas arrancan con variador de frecuencia?",
+              opts: [{ v: "si", t: "Sí" }, { v: "no", t: "No" }, NS]
+            },
+          ]
+        },
+        {
+          titulo: "El dinero", preguntas: [
+            { id: "energia", n: 5, tipo: "dinero", opcional: true, label: s.energia, ayuda: s.energiaAyuda },
+            { id: "acueducto", n: 6, tipo: "dinero", label: s.agua, ayuda: s.aguaAyuda },
+            {
+              id: "riego", n: 6, sub: true, tipo: "opciones", label: s.riego || "¿Riegan o lavan áreas con agua del acueducto?",
+              opts: [{ v: "si", t: "Sí" }, { v: "no", t: "No" }, NS]
+            },
+            {
+              id: "reparaciones", n: 7, tipo: "opciones", label: "Gasto en reparaciones o mantenimiento de bombas en el último año",
+              opts: [{ v: "lt2", t: `Menos de ${m(l0)}` }, { v: "mid", t: `${l0} a ${m(l1)}` }, { v: "gt8", t: `Más de ${m(l1)}` }, NS]
+            },
+          ]
+        },
+        {
+          titulo: "Síntomas", preguntas: [
+            {
+              id: "quejas", n: 8, tipo: "opciones", label: s.quejas,
+              opts: [{ v: "nunca", t: "Nunca" }, { v: "aveces", t: "A veces" }, { v: "frecuente", t: "Frecuente" }]
+            },
+            {
+              id: "fallas", n: 9, tipo: "opciones", label: "¿Han fallado o reemplazado motores, sellos o rodamientos en los últimos 2 años?",
+              opts: [{ v: "no", t: "No" }, { v: "una", t: "Una vez" }, { v: "varias", t: "Varias veces" }, NS]
+            },
+            {
+              id: "cortes", n: 10, tipo: "opciones", label: s.cortes,
+              opts: [{ v: "0", t: "Ninguno" }, { v: "1a3", t: "1 a 3" }, { v: "gt3", t: "Más de 3" }, NS]
+            },
+            {
+              id: "reserva", n: 10, sub: true, tipo: "opciones", label: s.reserva,
+              opts: [{ v: "lt12", t: "Menos de 12 h" }, { v: "12a24", t: "12 a 24 h" }, { v: "gt24", t: "Más de 24 h" }, NS]
+            },
+            {
+              id: "respaldo", n: 11, tipo: "opciones", label: "¿Tienen planta eléctrica o paneles solares?",
+              opts: [{ v: "planta", t: "Planta" }, { v: "solar", t: "Solar" }, { v: "ambos", t: "Ambos" }, { v: "ninguno", t: "Ninguno" }]
+            },
+          ]
+        },
+        {
+          titulo: "Prioridad", preguntas: [
+            {
+              id: "prioridad", n: 12, tipo: "opciones", label: "¿Qué es lo más importante hoy?",
+              opts: [{ v: "costos", t: "Bajar costos" }, { v: "danos", t: s.prioridad.danos },
+              { v: "agua", t: "Garantizar el agua" }, { v: "norma", t: "Cumplir normativa" }, { v: "otro", t: "Otro" }]
+            },
+          ]
+        },
+      ];
+    }
+
+    // ===== calc.js =====
+    // Calculo determinista: mismas respuestas => mismo resultado. Sin IA, sin red.
+
+    const redondear = (n) => Math.round(n / 10000) * 10000;
+    const esNS = (v) => v === "ns" || v === undefined || v === null || v === "";
+
+    function calcular(a) {
+      const sec = SECTORES[a.sector] ?? SECTORES.copropiedades;
+      // --- riesgo
+      let puntos = 0;
+      for (const [campo, tabla] of Object.entries(PUNTOS)) puntos += tabla[a[campo]] ?? 0;
+      const nivel = puntos >= NIVELES.altoDesde ? "Alto" : puntos >= NIVELES.medioDesde ? "Medio" : "Bajo";
+
+      // --- ahorro mensual: suma de 3 componentes, cada uno [min, max] (ver config.js)
+      const energiaConocida = typeof a.energia === "number" && a.energia > 0;
+      const aptos = Number(a.apartamentos) || 0; // "tamaño": apartamentos, habitaciones, locales, empleados u hectareas
+      const energia = energiaConocida ? a.energia : 0;
+      const sum = (...rs) => rs.reduce((t, r) => [t[0] + r[0], t[1] + r[1]], [0, 0]);
+      const vk = a.variador in AHORRO_ENERGIA_VARIADOR ? a.variador : "ns";
+      const d = AHORRO_ENERGIA_DESGASTE[vk], v = AHORRO_ENERGIA_VARIADOR[vk];
+      const pctE = [0, 1].map((n) => Math.min(1 - (1 - d[n]) * (1 - v[n]), AHORRO_ENERGIA_TOPE)); // solape: no se suman completos
+      // bombeo de abajo hacia arriba
+      const hp = HP_MEDIO[a.potencia] ?? HP_MEDIO.ns, np = BOMBAS_A_LA_VEZ[a.bombas] ?? BOMBAS_A_LA_VEZ.ns;
+      const hrs = sec.nombre === "Copropiedades" ? HORAS_EQUIVALENTES.find((p) => aptos <= p.maxApts).h : HORAS_OTROS_SECTORES;
+      const kwh = [(hp[0] * KW_POR_HP / EFICIENCIA_MOTOR[1]) * np[0] * hrs[0] * 30, (hp[1] * KW_POR_HP / EFICIENCIA_MOTOR[0]) * np[1] * hrs[1] * 30];
+      let costo = [kwh[0] * TARIFA_KWH, kwh[1] * TARIFA_KWH], topado = false;
+      if (energiaConocida) { const tope = energia * PARTE_MAX_FACTURA; if (costo[1] > tope) { topado = true; costo = [Math.min(costo[0], tope), tope]; } }
+      const enVisita = a.bombas === "ns" || a.potencia === "ns"; // sin numero de bombas o HP no se estima la energia de bombeo
+      const compE = enVisita ? [0, 0] : [costo[0] * pctE[0], costo[1] * pctE[1]];
+      const rng = (x, y, f = (n) => n) => (f(x) === f(y) ? `${f(x)}` : `${f(x)} a ${f(y)}`);
+      const nk = (n) => Math.round(n).toLocaleString("es-CO");
+      const hpTxt = a.potencia === "lt5" ? "3 HP (punto medio de menos de 5 HP)" : a.potencia === "5a15" ? "10 HP (punto medio de 5 a 15 HP)" : a.potencia === "gt15" ? "20 HP (valor típico de más de 15 HP)" : "3 a 20 HP (No sé: rango amplio)";
+      const pasosE = [
+        `1) Potencia: ${hpTxt} × 0,746 kW/HP ÷ ${String(EFICIENCIA_MOTOR[1]).replace(".", ",")} a ${String(EFICIENCIA_MOTOR[0]).replace(".", ",")} de eficiencia del motor.`,
+        `2) × ${rng(np[0], np[1])} bomba(s) funcionando a la vez × ${rng(hrs[0], hrs[1])} h/día equivalentes × 30 días = ${nk(kwh[0])} a ${nk(kwh[1])} kWh/mes.`,
+        `3) × ${fmtCOP(TARIFA_KWH)}/kWh (tarifa de referencia EPM, nov-2026, a validar) = ${fmtCOP(costo[0])} a ${fmtCOP(costo[1])} al mes en energía de bombeo${topado ? " (limitado al " + Math.round(PARTE_MAX_FACTURA * 100) + "% de su factura)" : ""}.`,
+        energiaConocida ? `   Eso es ${Math.round((costo[0] / energia) * 100)}% a ${Math.round((costo[1] / energia) * 100)}% de su factura de zonas comunes de ${fmtCOP(energia)}.` : `   Sin la factura de zonas comunes no se puede comparar con lo que usted paga.`,
+        `4) × ${Math.round(pctE[0] * 100)}% a ${Math.round(pctE[1] * 100)}% de ahorro (desgaste de bomba 10% a 25% y variador 25% a 45%, combinados con solape).`,
+      ].join("\n");
+
+      const [r0, r1] = sec.repLimites; // valores representativos escalados al sector (copropiedades: 1M, 5M, 10M, 3M)
+      const repVal = { lt2: (r0 / 2) * 1e6, mid: ((r0 + r1) / 2) * 1e6, gt8: r1 * 1.25 * 1e6, ns: r0 * 1.5 * 1e6 };
+      const repAnual = repVal[a.reparaciones] ?? repVal.ns;
+      const pctR = AHORRO_REPARACIONES_PCT[a.fallas] ?? AHORRO_REPARACIONES_PCT.ns;
+      const compR = [(repAnual * pctR[0]) / 12, (repAnual * pctR[1]) / 12];
+
+      const acueductoConocido = typeof a.acueducto === "number" && a.acueducto > 0;
+      const mejorable = a.variador !== "si" || a.quejas !== "nunca";
+      const pctA0 = mejorable ? AHORRO_AGUA.mejorable : AHORRO_AGUA.poco;
+      const pctLL = AHORRO_AGUA_LLUVIA[a.riego] ?? AHORRO_AGUA_LLUVIA.ns;
+      const pctA = [pctA0[0] + pctLL[0], pctA0[1] + pctLL[1]];
+      const compA = acueductoConocido ? [a.acueducto * pctA[0], a.acueducto * pctA[1]] : [0, 0];
+
+      const componentes = [
+        {
+          nombre: "Energía del bombeo", min: redondear(compE[0]), max: redondear(compE[1]),
+          formula: enVisita ? "Se define en la visita: sin el número de bombas o su potencia no se puede estimar el consumo de bombeo. No se suma al total." : pasosE, enVisita
+        },
+        {
+          nombre: "Reparaciones evitables", min: redondear(compR[0]), max: redondear(compR[1]),
+          formula: `${fmtCOP(repAnual)} al año (valor típico del rango) ÷ 12 × ${Math.round(pctR[0] * 100)}% a ${Math.round(pctR[1] * 100)}% evitable`
+        },
+        {
+          nombre: "Agua (presión, fugas y agua lluvia)", min: redondear(compA[0]), max: redondear(compA[1]),
+          formula: acueductoConocido ? `${fmtCOP(a.acueducto)} de agua de zonas comunes × ${Math.round(pctA[0] * 100)}% a ${Math.round(pctA[1] * 100)}%` : "No se calcula: no se conoce la factura de agua de zonas comunes"
+        },
+      ];
+      const ahorroMin = componentes.reduce((t, x) => t + x.min, 0);
+      const ahorroMax = componentes.reduce((t, x) => t + x.max, 0);
+
+      // --- precision
+      const preguntas = ["apartamentos", "bombas", "potencia", "variador", "energia", "acueducto", "riego", "reparaciones", "quejas", "fallas", "cortes", "reserva", "respaldo", "prioridad"];
+      const conDato = preguntas.filter((id) => !esNS(a[id])).length;
+      const precision = Math.min(PRECISION.tope, Math.round(PRECISION.base + (PRECISION.peso * conDato) / preguntas.length));
+      const faltantes = preguntas.length - conDato;
+
+      return {
+        puntos, nivel, componentes, ahorroMin, ahorroMax, ahorroAnualMin: ahorroMin * 12, ahorroAnualMax: ahorroMax * 12,
+        energiaEstimada: false, energiaSinDato: !energiaConocida, precision, precisionConTecnico: PRECISION.conTecnico,
+        faltantes, hallazgos: hallazgos(a, sec),
+      };
+    }
+
+    // Cada hallazgo: peso (prioridad) y texto en lenguaje de consecuencia para la copropiedad.
+    function hallazgos(a, sec) {
+      const c = [];
+      const add = (peso, titulo, texto) => c.push({ peso, titulo, texto });
+
+      if (a.variador === "no") add(10, "Arranques bruscos sin variador", "Sin variador, cada arranque consume picos de energía y desgasta el motor y las tuberías. Es la mejora con mayor ahorro posible.");
+      else if (a.variador === "ns") add(7, "No saben si hay variador", "No saber cómo arrancan las bombas es una señal: ahí puede estar el mayor ahorro de energía. Se confirma en minutos en sitio.");
+
+      if (a.quejas === "frecuente") add(9, "Quejas frecuentes de presión o ruido", `La presión inestable suele venir de ajustes, tanque hidroneumático o bombas fuera de punto. Genera reclamos de ${sec.quien} y desgaste acelerado.`);
+      else if (a.quejas === "aveces") add(5, "Quejas ocasionales de presión", "Que a veces falle la presión indica un sistema al límite. Es más barato corregirlo ahora que cuando falle del todo.");
+
+      if (a.fallas === "varias") add(9, "Fallas repetidas de motores o sellos", "Cambiar piezas varias veces en 2 años suele ser síntoma de una causa de fondo sin resolver (alineación, ciclos de arranque, cavitación).");
+      else if (a.fallas === "una") add(5, "Una falla reciente en bombas", "Una falla puede ser casual o aviso. Una revisión instrumentada lo aclara antes de que se repita.");
+      else if (a.fallas === "ns") add(4, "Sin historial de fallas", "No tener registro de reparaciones impide saber si el sistema se está deteriorando. Un historial básico ya ayuda a decidir.");
+
+      if (a.bombas === "1a2") add(6, "Pocas bombas: poco respaldo", `Con una o dos bombas, si una falla el sistema queda al límite o ${sec.sinAgua}. Confirmar en sitio si hay bomba de reserva reduce el riesgo.`);
+      if (a.reparaciones === "gt8") add(8, "Gasto alto en reparaciones", "Más de 8 millones al año en reparaciones sugiere que se está pagando por corregir en vez de prevenir.");
+      if (a.reserva === "lt12") add(8, "Reserva de agua corta", `Con menos de 12 horas de reserva, un corte de la fuente de agua hace que ${sec.sinAgua} en pocas horas.`);
+      if (a.cortes === "gt3" && a.reserva !== "gt24") add(6, "Cortes frecuentes del acueducto", `Con varios cortes al año, la reserva y la operación de bombas deben estar bien dimensionadas para no afectar a ${sec.quien}.`);
+      if (a.riego === "si") add(5, "Agua lluvia para riego y lavado", "Si ya usan agua del acueducto para regar o lavar zonas comunes, un sistema de aprovechamiento de agua lluvia puede reemplazar parte de ese consumo. La visita define si el área de captación y el espacio de almacenamiento alcanzan.");
+      if (a.respaldo === "ninguno") add(3, "Sin respaldo eléctrico", "Sin planta ni solar, un corte de energía detiene el bombeo. Conviene definir qué se protege primero.");
+      if (a.prioridad === "norma") add(4, "Cumplimiento normativo", "Revisar tanques, reservas y registros ayuda a llegar preparados a una inspección.");
+      if (a.prioridad === "costos" && a.variador !== "si") add(4, "Prioridad en costos", "Para bajar costos, empezar por la factura de energía del bombeo da resultados medibles.");
+
+      c.sort((x, y) => y.peso - x.peso);
+      const rel = [
+        { peso: 0, titulo: "Sin mediciones, no hay certeza", texto: "Las respuestas indican un sistema sin alertas claras, pero solo mediciones en sitio (presión, amperaje, ciclos) lo confirman." },
+        { peso: 0, titulo: "Un historial de mantenimiento ayuda", texto: "Registrar fallas, cambios de piezas y facturas permite detectar a tiempo si el sistema se deteriora." },
+        { peso: 0, titulo: "Revisión periódica", texto: "Una revisión anual de bombas, tanque hidroneumático y válvulas evita emergencias costosas." },
+      ];
+      const base = [...c, ...rel];
+      // Lugar fijo para el hallazgo propio del sector (si el sector tiene uno): 2 generales + 1 del sector.
+      if (sec.extra) return [...base.slice(0, 2), { peso: 0, titulo: "Lo que cambia en su sector", texto: sec.extra }];
+      return base.slice(0, 3);
+    }
+
+    const fmtCOP = (n) => "$" + Math.round(n).toLocaleString("es-CO");
+
+    // ===== leads.js =====
+    // ============================================================
+    // ALMACENAMIENTO DE LEADS (UNICO PUNTO A CAMBIAR)
+    // PLACEHOLDER: hoy guarda en localStorage del navegador, es decir,
+    // SOLO en el celular/computador de quien llena el formulario.
+    // Esto NO le llega a HidroBombeo. Antes de publicar, conecta una
+    // de las opciones del README (Supabase o Google Sheets).
+    // ============================================================
+
+    const CLAVE = "optima_autodiagnostico_leads";
+
+    /** @param {object} lead { id, nombre, whatsapp, correo, copropiedad, consentimiento:{aceptado,fechaISO,version}, respuestas, resultado } */
+    function aplanarLead(lead) {
+      const r = lead.respuestas || {}, res = lead.resultado || {};
+      return {
+        id: lead.id, consentimiento_aceptado: lead.consentimiento?.aceptado === true, consentimiento_fecha: lead.consentimiento?.fechaISO,
+        consentimiento_version: lead.consentimiento?.version, nombre: lead.nombre, whatsapp: lead.whatsapp, correo: lead.correo,
+        copropiedad: lead.copropiedad, sector: lead.sector, apartamentos: r.apartamentos, bombas: r.bombas, potencia: r.potencia,
+        variador: r.variador, energia_cop: r.energia, agua_cop: r.acueducto, riego: r.riego, reparaciones: r.reparaciones,
+        quejas: r.quejas, fallas: r.fallas, cortes: r.cortes, reserva: r.reserva, respaldo: r.respaldo, prioridad: r.prioridad,
+        prioridad_otro: r.prioridadOtro, nivel_riesgo: res.nivel, ahorro_min_mes: res.ahorroMin, ahorro_max_mes: res.ahorroMax,
+        precision: res.precision, no_se: res.faltantes,
+      };
+    }
+    async function enviarASheets(payload) {
+      const url = CONFIG.SHEETS_WEBAPP_URL.trim();
+      const falla = (codigo, detalle) => { console.error("[Sheets]", codigo, detalle || ""); const e = new Error(codigo); e.codigo = codigo; return e; };
+      if (!/^https:\/\/script\.google\.com\/(a\/macros\/[^/]+\/|macros\/)s\/[^/]+\/exec$/.test(url)) throw falla("url_invalida", "La URL debe terminar en /exec (no /dev) y empezar por https://script.google.com/macros/s/");
+      const body = JSON.stringify(payload);
+      const conTimeout = (opts) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), 15000); return fetch(url, { ...opts, body, signal: c.signal }).finally(() => clearTimeout(t)); };
+      // Peticion simple text/plain (sin preflight). Con acceso "Cualquier persona", Apps Script deja leer la respuesta.
+      const cors = async () => {
+        let resp;
+        try { resp = await conTimeout({ method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" } }); } catch (e) { return { bloqueada: true, detalle: String(e) }; }
+        let j = null; try { j = await resp.json(); } catch (e) { return { ilegible: true, estado: resp.status }; }
+        return { ok: !!(resp.ok && j && j.ok === true), respuesta: j };
+      };
+      let r = await cors();
+      if (r.ok) return;
+      if (r.bloqueada) {
+        if (CONFIG.SHEETS_ESTRICTO) throw falla("bloqueada", r.detalle + " (suele ser: acceso no es 'Cualquier persona', URL mal copiada o sin internet)");
+        // Modo no estricto: un reintento no-cors; si la red responde se da por enviado. El script ignora ids repetidos.
+        try { await conTimeout({ method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" } }); } catch (e) { throw falla("red", String(e)); }
+        return;
+      }
+      if (r.ilegible) throw falla("ilegible", "El servidor respondio algo que no es JSON (estado " + r.estado + ")");
+      const r2 = await cors(); // el script respondio pero no confirmo: un reintento
+      if (!r2.ok) throw falla("script_" + String((r2.respuesta && r2.respuesta.error) || "error").slice(0, 30), JSON.stringify(r2.respuesta || r2));
+    }
+    async function saveLead(lead) {
+      if (CONFIG.SHEETS_WEBAPP_URL) {
+        await enviarASheets(aplanarLead(lead)); // si falla lanza error: la pagina NO muestra el resultado
+        return { ok: true, almacenamiento: "Google Sheets" };
+      }
+      // ---- MODO PRUEBA (SHEETS_WEBAPP_URL vacio): localStorage del navegador, HidroBombeo NO recibe el lead
+      const lista = JSON.parse(localStorage.getItem(CLAVE) || "[]");
+      lista.push(lead);
+      localStorage.setItem(CLAVE, JSON.stringify(lista));
+      return { ok: true, almacenamiento: "localStorage (placeholder)" };
+    }
+
+    // ===== pdf.js =====
+    // Generador minimo de PDF de 1 pagina (A4), sin librerias ni red.
+    // Usa fuentes estandar Helvetica (codificacion WinAnsi: acentos del español OK).
+
+
+    const W = 595, H = 842, M = 40;
+    const esc = (s) => s.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+    const limpiar = (s) => s.replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/[–—]/g, "-").replace(/[^\x20-\xFF]/g, "");
+
+    // Anchos Helvetica aproximados (1000 u/em): promedio por categoria
+    function ancho(txt, size, bold) {
+      let w = 0;
+      for (const ch of txt) {
+        if ("iljtfI.,:;'| ".includes(ch)) w += 280;
+        else if ("mwMW".includes(ch)) w += 800;
+        else if (ch >= "A" && ch <= "Z") w += 680;
+        else w += 520;
+      }
+      return (w / 1000) * size * (bold ? 1.06 : 1);
+    }
+    function envolver(txt, size, maxW, bold) {
+      const lineas = []; let actual = "";
+      for (const p of txt.split(" ")) {
+        const prueba = actual ? actual + " " + p : p;
+        if (ancho(prueba, size, bold) > maxW && actual) { lineas.push(actual); actual = p; } else actual = prueba;
+      }
+      if (actual) lineas.push(actual);
+      return lineas;
+    }
+
+    function ctaUrl(id) {
+      return `https://wa.me/${CONFIG.whatsappNumero}?text=` + encodeURIComponent(`${CONFIG.ctaMensaje} Diagnóstico ID: ${id}`);
+    }
+
+    const LOGO_PDF = { w: 130, h: Math.round(130 * 203 / 560), px: [560, 203] }; // el JPEG sale del <img id="logo"> de la cabecera (una sola copia en el archivo)
+    function generarPDF({ id, copropiedad, nombre, fecha, res, sector }) {
+      let c = ""; // content stream
+      const col = (r, g, b) => `${r} ${g} ${b} rg `;
+      const rect = (x, y, w, h, color) => { c += col(...color) + `${x} ${y} ${w} ${h} re f `; };
+      const text = (t, x, y, size, bold = false, color = [0.1, 0.15, 0.2]) => {
+        c += `BT /${bold ? "F2" : "F1"} ${size} Tf ${color.join(" ")} rg ${x} ${y} Td (${esc(limpiar(t))}) Tj ET `;
+      };
+      const parrafo = (t, x, y, size, maxW, bold = false, color, lh = 1.3) => {
+        for (const l of envolver(limpiar(t), size, maxW, bold)) { text(l, x, y, size, bold, color); y -= size * lh; }
+        return y;
+      };
+      const azul = [0.06, 0.32, 0.55], gris = [0.4, 0.45, 0.5];
+      const colorNivel = { Bajo: [0.15, 0.6, 0.35], Medio: [0.9, 0.6, 0.05], Alto: [0.8, 0.2, 0.15] }[res.nivel];
+
+      // Encabezado
+      rect(0, H - 90, W, 90, [34 / 255, 62 / 255, 130 / 255]); // mismo azul del fondo del logo
+      c += `q ${LOGO_PDF.w} 0 0 ${LOGO_PDF.h} ${M} ${H - 45 - LOGO_PDF.h / 2} cm /Im1 Do Q `;
+      text("Autodiagnóstico preliminar de bombeo y agua", M + LOGO_PDF.w + 16, H - 45, 14, true, [1, 1, 1]);
+      text(`Sector: ${SECTORES[sector]?.nombre ?? ""}`, M + LOGO_PDF.w + 16, H - 64, 10, false, [0.85, 0.92, 1]);
+
+      let y = H - 118;
+      text(`${SECTORES[sector]?.entidad ?? "Copropiedad"}: ${copropiedad}`, M, y, 11, true); y -= 15;
+      text(`Preparado para: ${nombre}   |   Fecha: ${fecha}   |   ID: ${id}`, M, y, 9, false, gris); y -= 30;
+
+      // Tres indicadores
+      const bw = (W - 2 * M - 20) / 3;
+      const caja = (i, titulo, valor, sub, color) => {
+        const x = M + i * (bw + 10);
+        rect(x, y - 78, bw, 78, [0.95, 0.97, 0.99]);
+        rect(x, y - 78, 4, 78, color);
+        text(titulo, x + 14, y - 16, 8.5, true, gris);
+        const lv = envolver(limpiar(valor), 15, bw - 24, true);
+        lv.forEach((l, k) => text(l, x + 14, y - 38 - k * 17, 15, true, color));
+        text(sub, x + 14, y - 70, 8, false, gris);
+      };
+      caja(0, "NIVEL DE RIESGO OPERATIVO", res.nivel, "Estimado preliminar", colorNivel);
+      caja(1, "AHORRO MENSUAL POSIBLE", `${fmtCOP(res.ahorroMin)} a ${fmtCOP(res.ahorroMax)}`, "Estimado preliminar (COP)", azul);
+      caja(2, "PRECISIÓN DEL DIAGNÓSTICO", `${res.precision}%`, `Sube a ~${res.precisionConTecnico}% con datos técnicos`, azul);
+      y -= 105;
+
+      // Hallazgos
+      text("3 hallazgos prioritarios", M, y, 13, true, azul); y -= 20;
+      res.hallazgos.forEach((h, i) => {
+        rect(M, y - 2, 18, 18, azul);
+        text(String(i + 1), M + 6, y + 3, 11, true, [1, 1, 1]);
+        text(h.titulo, M + 28, y + 3, 11, true);
+        y -= 17;
+        y = parrafo(h.texto, M + 28, y, 10, W - 2 * M - 30, false, [0.2, 0.25, 0.3]);
+        y -= 12;
+      });
+
+      // Desglose ahorro
+      text("Cómo se calculó el ahorro mensual", M, y, 11, true, azul); y -= 15;
+      for (const x of res.componentes) {
+        y = parrafo(`${x.nombre}: ${x.enVisita ? "se define en la visita" : `${fmtCOP(x.min)} a ${fmtCOP(x.max)}`}. ${x.formula.replace(/\n/g, " ")}`, M, y, 8.5, W - 2 * M, false, [0.2, 0.25, 0.3], 1.25);
+        y -= 3;
+      }
+      y -= 4;
+      y = parrafo(`Ahorro anual estimado: ${fmtCOP(res.ahorroAnualMin)} a ${fmtCOP(res.ahorroAnualMax)}. ` +
+
+        (res.faltantes ? `Hay ${res.faltantes} dato(s) sin responder: son justo lo que una visita técnica aclara.` : ""),
+        M, y, 9, W - 2 * M, false, gris);
+
+      // CTA
+      const cy = 150;
+      rect(M, cy, W - 2 * M, 62, [0.9, 0.97, 0.92]);
+      text(CONFIG.ctaTexto, M + 16, cy + 38, 14, true, [0.1, 0.45, 0.25]);
+      text(`WhatsApp +${CONFIG.whatsappNumero.replace(/^57/, "57 ")}  (toque aquí o escriba a ese número)`, M + 16, cy + 18, 9.5, false, [0.1, 0.35, 0.2]);
+      const link = ctaUrl(id);
+
+      // Pie
+      text("Orientación preliminar, no reemplaza una auditoría técnica en sitio.", M, 112, 9.5, true, [0.5, 0.15, 0.1]);
+      text("Basado en respuestas reportadas por el usuario y supuestos de cálculo preliminares.", M, 98, 8, false, gris);
+      text(`${CONFIG.empresa}  |  Informe generado el ${fecha}`, M, 40, 8, false, gris);
+
+      // Ensamblar PDF
+      const objs = [];
+      objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+      objs[2] = "<< /Type /Pages /Kids [3 0 R] /Count 1 >>";
+      objs[3] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> /XObject << /Im1 8 0 R >> >> /Contents 6 0 R /Annots [7 0 R] >>`;
+      objs[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+      objs[5] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+      objs[6] = `<< /Length ${c.length} >>\nstream\n${c}\nendstream`;
+      objs[7] = `<< /Type /Annot /Subtype /Link /Rect [${M} ${cy} ${W - M} ${cy + 62}] /Border [0 0 0] /A << /S /URI /URI (${esc(link)}) >> >>`;
+      const jpg = atob(document.getElementById("logo").src.split(",")[1]);
+      objs[8] = `<< /Type /XObject /Subtype /Image /Width ${LOGO_PDF.px[0]} /Height ${LOGO_PDF.px[1]} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n${jpg}\nendstream`;
+      let pdf = "%PDF-1.4\n"; const offs = [];
+      for (let i = 1; i <= 8; i++) { offs[i] = pdf.length; pdf += `${i} 0 obj\n${objs[i]}\nendobj\n`; }
+      const xref = pdf.length;
+      pdf += "xref\n0 9\n0000000000 65535 f \n" + offs.slice(1).map((o) => String(o).padStart(10, "0") + " 00000 n \n").join("");
+      pdf += `trailer\n<< /Size 9 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+      const bytes = new Uint8Array(pdf.length);
+      for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 255;
+      return new Blob([bytes], { type: "application/pdf" });
+    }
+
+    // ===== app.js =====
+
+
+
+
+
+
+    const app = document.getElementById("app");
+    const state = { sector: null, paso: -1, respuestas: {}, resultado: null, lead: null, id: null };
+    let SCREENS = [];
+    const total = 4;
+
+    const h = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const nuevoId = () => "AD-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+
+
+    function render() {
+      if (state.paso === -1) return intro();
+      if (state.paso < total) return pantalla();
+      if (state.paso === total) return state.lead ? resultado() : contacto();
+    }
+
+    function intro() {
+      app.innerHTML = `<section class="card">
+    <h1>Autodiagnóstico gratuito de bombeo y agua</h1>
+    <p class="lead">Responda 14 preguntas (unos 3 minutos). Al terminar, déjenos sus datos de contacto y verá su estimado preliminar: nivel de riesgo, ahorro posible, 3 hallazgos prioritarios y el informe en PDF.</p>
+    <div class="t" style="font-weight:600;margin:14px 0 8px">¿Qué tipo de instalación es?</div>
+    <div class="sectores" role="group" aria-label="Tipo de instalación">${SECTOR_IDS.map((id) => `<button type="button" class="sector" data-s="${id}"><span class="ico">${SECTORES[id].icono}</span><b>${h(SECTORES[id].nombre)}</b><small>${h(SECTORES[id].desc)}</small></button>`).join("")}</div>
+    <p class="note" style="margin-top:12px">Si no sabe una respuesta, marque "No sé". No bloquea el diagnóstico.</p></section>`;
+      app.querySelectorAll(".sector").forEach((b) => (b.onclick = () => {
+        state.sector = b.dataset.s; state.respuestas.sector = state.sector; SCREENS = getScreens(state.sector); state.paso = 0; render(); window.scrollTo(0, 0);
+      }));
+    }
+
+    function campo(q) {
+      const v = state.respuestas[q.id];
+      const num = q.sub ? "" : `<span class="num">${q.n}.</span>`;
+      const head = `<div class="t" id="l-${q.id}">${num}${h(q.label)}</div>${q.ayuda ? `<div class="help">${h(q.ayuda)}</div>` : ""}`;
+      if (q.tipo === "opciones") {
+        const otro = q.id === "prioridad" ? `<div id="otroBox" style="margin-top:10px;${v === "otro" ? "" : "display:none"}"><label class="help" for="prioridadOtro">Cuéntenos en pocas palabras (opcional, máximo 200 caracteres)</label><input type="text" id="prioridadOtro" maxlength="200" value="${h(state.respuestas.prioridadOtro ?? "")}"></div>` : "";
+        return `<div class="q" data-q="${q.id}" role="radiogroup" aria-labelledby="l-${q.id}">${head}<div class="opts">${q.opts.map((o) =>
+          `<label class="opt"><input type="radio" name="${q.id}" value="${o.v}" ${v === o.v ? "checked" : ""}><span>${h(o.t)}</span></label>`).join("")}</div>${otro}</div>`;
+      }
+      if (q.tipo === "dinero") {
+        const ns = v === "ns";
+        return `<div class="q" data-q="${q.id}">${head}<input type="number" inputmode="numeric" min="0" step="1000" name="${q.id}" aria-labelledby="l-${q.id}" placeholder="Ej: 4500000" ${ns ? "disabled" : ""} value="${typeof v === "number" ? v : ""}">
+      <label class="ns"><input type="checkbox" name="${q.id}-ns" ${ns ? "checked" : ""}> No sé</label></div>`;
+      }
+      if (q.tipo === "numero") return `<div class="q" data-q="${q.id}">${head}<input type="number" inputmode="numeric" min="${q.min || 0}" name="${q.id}" aria-labelledby="l-${q.id}" value="${v ?? ""}"></div>`;
+      return `<div class="q" data-q="${q.id}">${head}<input type="text" name="${q.id}" aria-labelledby="l-${q.id}" autocomplete="address-level2" value="${h(v ?? "")}"></div>`;
+    }
+
+    function leerPantalla(s) {
+      for (const q of s.preguntas) {
+        if (q.tipo === "opciones") {
+          const el = app.querySelector(`input[name="${q.id}"]:checked`); if (el) state.respuestas[q.id] = el.value; else delete state.respuestas[q.id];
+          if (q.id === "prioridad") { const t = app.querySelector("#prioridadOtro"); const txt = t ? t.value.replace(/\s+/g, " ").trim().slice(0, 200) : ""; if (el && el.value === "otro" && txt) state.respuestas.prioridadOtro = txt; else delete state.respuestas.prioridadOtro; }
+        }
+        else if (q.tipo === "dinero") {
+          const ns = app.querySelector(`input[name="${q.id}-ns"]`).checked, val = app.querySelector(`input[name="${q.id}"]`).value;
+          if (ns) state.respuestas[q.id] = "ns"; else if (val !== "") state.respuestas[q.id] = Number(val); else delete state.respuestas[q.id];
+        } else if (q.tipo === "numero") { const val = app.querySelector(`input[name="${q.id}"]`).value; if (val !== "") state.respuestas[q.id] = Number(val); else delete state.respuestas[q.id]; }
+        else state.respuestas[q.id] = app.querySelector(`input[name="${q.id}"]`).value.trim();
+      }
+    }
+    function faltan(s) {
+      return s.preguntas.filter((q) => !q.opcional && (state.respuestas[q.id] === undefined || state.respuestas[q.id] === "" || (q.tipo === "numero" && !(state.respuestas[q.id] >= (q.min || 0)))));
+    }
+
+    function pantalla() {
+      const s = SCREENS[state.paso], pct = Math.round((state.paso / total) * 100);
+      app.innerHTML = `<section class="card">
+    <div class="step">${h(SECTORES[state.sector].nombre)} · Paso ${state.paso + 1} de ${total} · ${h(s.titulo)}</div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct + 25 / 1}%"></i></div>
+    <form id="f" novalidate>${s.preguntas.map(campo).join("")}<div class="err" id="err" role="alert"></div>
+    <div class="btns">${state.paso > 0 ? `<button type="button" class="secondary" id="atras">Atrás</button>` : ""}
+    <button type="submit" class="primary">${state.paso === total - 1 ? "Continuar" : "Siguiente"}</button></div></form></section>`;
+      const bar = app.querySelector(".bar i"); bar.style.width = Math.round(((state.paso + 1) / (total + 1)) * 100) + "%";
+      app.querySelectorAll('input[type=checkbox]').forEach((cb) => cb.onchange = () => {
+        const inp = app.querySelector(`input[name="${cb.name.replace("-ns", "")}"]`); inp.disabled = cb.checked; if (cb.checked) inp.value = "";
+      });
+      app.querySelectorAll('input[name="prioridad"]').forEach((r) => r.onchange = () => { const b = document.getElementById("otroBox"); if (b) b.style.display = r.value === "otro" && r.checked ? "" : "none"; });
+      document.getElementById("f").onsubmit = (e) => {
+        e.preventDefault(); leerPantalla(s);
+        const f = faltan(s);
+        if (f.length) { document.getElementById("err").textContent = "Falta responder: " + f.map((q) => `pregunta ${q.n}`).join(", ") + '. Si no sabe, marque "No sé".'; app.querySelector(`[data-q="${f[0].id}"] input`)?.focus(); return; }
+        if (state.paso === total - 1) state.resultado = calcular(state.respuestas);
+        state.paso++; render(); window.scrollTo(0, 0);
+      };
+      const at = document.getElementById("atras"); if (at) at.onclick = () => { leerPantalla(s); state.paso--; render(); window.scrollTo(0, 0); };
+    }
+
+    function resultado() {
+      const r = state.resultado;
+      app.innerHTML = `<section class="card"><h2>Su resultado (estimado preliminar)</h2>
+    <div class="kpis">
+      <div class="kpi ${r.nivel}"><small>NIVEL DE RIESGO OPERATIVO</small><b>${r.nivel}</b><span class="note">Estimado preliminar</span></div>
+      <div class="kpi"><small>AHORRO MENSUAL POSIBLE</small><b>${fmtCOP(r.ahorroMin)} a ${fmtCOP(r.ahorroMax)}</b><span class="note">Estimado preliminar</span></div>
+      <div class="kpi"><small>PRECISIÓN DE ESTE DIAGNÓSTICO</small><b>${r.precision}%</b><span class="note">Sube a ~${r.precisionConTecnico}% con datos técnicos de su personal de mantenimiento${r.faltantes ? `. Respuestas "No sé": ${r.faltantes}` : ""}</span></div>
+    </div>
+    <details class="how"><summary>Cómo se calculó el ahorro</summary>
+      ${r.componentes.map((x) => `<p><b>${h(x.nombre)}:</b> ${x.enVisita ? "se define en la visita" : `${fmtCOP(x.min)} a ${fmtCOP(x.max)} al mes`}<br><span class="note">${h(x.formula).replace(/\n/g, "<br>")}</span></p>`).join("")}
+      <p class="note">Suma de los tres componentes, con los datos que usted respondió. Cada "No sé" amplía el rango. Es una estimación preliminar con supuestos generales, no una promesa de ahorro.</p></details>
+    ${r.energiaEstimada ? `<p class="note">La factura de energía se estimó a partir del tamaño de la instalación.</p>` : ""}${r.energiaSinDato ? `<p class="note">El consumo de las bombas se calculó con sus respuestas (potencia, número de bombas y horas típicas), no con la factura. Con la factura de zonas comunes se compara el cálculo con lo que usted paga.</p>` : ""}</section>
+    </section>
+    <section class="card"><h2>3 hallazgos prioritarios</h2>${r.hallazgos.map((x, i) => `<div class="hall"><div class="n">${i + 1}</div><div><h3>${h(x.titulo)}</h3><div>${h(x.texto)}</div></div></div>`).join("")}
+    <p class="note">Orientación preliminar, no reemplaza una auditoría técnica en sitio.</p></section>
+    <section class="card" id="bloqueLead"></section>`;
+      descarga(document.getElementById("bloqueLead"));
+    }
+
+    function contacto() {
+      app.innerHTML = `<section class="card" id="bloqueLead"></section>`;
+      const box = document.getElementById("bloqueLead");
+      box.innerHTML = `<h2>Su estimado preliminar está listo</h2><p class="lead">Déjenos sus datos para ver su resultado y descargar el informe en PDF.</p>
+  <form id="lf" novalidate>
+    <div class="q"><label class="t" for="nombre">Nombre</label><input id="nombre" type="text" autocomplete="name"></div>
+    <div class="q"><label class="t" for="wa">WhatsApp</label><input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 3001234567"></div>
+    <div class="q"><label class="t" for="correo">Correo</label><input id="correo" type="email" autocomplete="email"></div>
+    <div class="q"><label class="t" for="copro">Nombre ${h(("de " + SECTORES[state.sector].entidadDe).replace("de el ", "del "))}</label><input id="copro" type="text" autocomplete="organization"></div>
+    <label class="consent"><input type="checkbox" id="consent"><span>${h(CONFIG.consentimientoTexto)} Lea la <a href="${CONFIG.urlPrivacidad}" target="_blank" rel="noopener">política de privacidad</a> y los <a href="${CONFIG.urlTerminos}" target="_blank" rel="noopener">términos</a>.</span></label>
+    <div class="err" id="lerr" role="alert"></div>
+    <div class="btns"><button type="button" class="secondary" id="atrasL">Atrás</button><button class="primary" type="submit">Ver mi resultado</button></div></form>`;
+      document.getElementById("atrasL").onclick = () => { state.paso = total - 1; render(); window.scrollTo(0, 0); };
+      document.getElementById("lf").onsubmit = async (e) => {
+        e.preventDefault();
+        const v = (id) => document.getElementById(id).value.trim(), err = document.getElementById("lerr");
+        const nombre = v("nombre"), wa = v("wa").replace(/[\s()-]/g, ""), correo = v("correo"), copro = v("copro");
+        if (!nombre || !copro) return (err.textContent = "Escriba su nombre y el nombre de su instalación.");
+        if (!/^(\+?57)?3\d{9}$/.test(wa)) return (err.textContent = "Escriba un WhatsApp válido de Colombia (10 dígitos, empieza por 3).");
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) return (err.textContent = "Escriba un correo válido.");
+        if (!document.getElementById("consent").checked) return (err.textContent = "Debe aceptar el tratamiento de datos para continuar.");
+        state.id = state.id || nuevoId(); // el mismo id en los reintentos evita filas duplicadas
+        const lead = {
+          id: state.id, nombre, whatsapp: wa, correo, copropiedad: copro, sector: state.sector,
+          consentimiento: { aceptado: true, fechaISO: new Date().toISOString(), version: CONFIG.consentimientoVersion, texto: CONFIG.consentimientoTexto },
+          respuestas: state.respuestas, resultado: state.resultado
+        };
+        const btn = document.querySelector("#lf button.primary"); btn.disabled = true; err.textContent = "";
+        try { await saveLead(lead); } catch (x) { btn.disabled = false; return (err.textContent = "No pudimos guardar sus datos. Revise su conexión e intente de nuevo." + (CONFIG.SHEETS_WEBAPP_URL && x.codigo ? " (código: " + x.codigo + ")" : "")); }
+        state.lead = lead; resultado(); window.scrollTo(0, 0);
+      };
+    }
+
+    function descarga(box) {
+      const l = state.lead;
+      box.innerHTML = `<h2>Descargue su informe en PDF</h2><div class="ok">Gracias, ${h(l.nombre.split(" ")[0])}. Diagnóstico <b>${h(l.id)}</b>.</div>
+  <div class="btns" style="flex-direction:column"><button class="primary" id="pdf">Descargar PDF</button>
+  <a class="btn wa" href="${h(ctaUrl(l.id))}" target="_blank" rel="noopener">${h(CONFIG.ctaTexto)}</a></div>`;
+      document.getElementById("pdf").onclick = () => {
+        const fecha = new Date().toLocaleDateString("es-CO", { day: "2-digit", month: "2-digit", year: "numeric" });
+        const blob = generarPDF({ id: l.id, copropiedad: l.copropiedad, nombre: l.nombre, fecha, res: state.resultado, sector: state.sector });
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `autodiagnostico-${l.id}.pdf`; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      };
+    }
+
+    render();
+
+  </script>
+</body>
+
+</html>
